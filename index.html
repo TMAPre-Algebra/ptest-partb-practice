@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Practice Test — Part B</title>
+<style>
+ :root{--ink:#1d2330;--paper:#fdfdf7;--rule:#cfd2dc;--accent:#2557a7;--accent-soft:#e7eef9;--shade:#6f7785;--good:#1e7a3b;--warn:#a02828;--fs:1}
+ :root.hc{--ink:#000;--paper:#fff;--rule:#000;--accent:#000;--accent-soft:#ffe600;--shade:#000;--good:#004b1e;--warn:#7a0000}
+ *{box-sizing:border-box} html,body{margin:0}
+ body{background:#eef0ee;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-text-size-adjust:100%}
+ header.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--accent);padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+ header.topbar h1{margin:0;font-size:calc(18px*var(--fs));color:var(--accent);font-family:"Helvetica Neue",Arial,sans-serif}
+ .tools{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+ button{font-family:"Helvetica Neue",Arial,sans-serif;cursor:pointer;border:1px solid var(--accent);border-radius:6px;padding:7px 12px;font-size:calc(13px*var(--fs));font-weight:700;color:#fff;background:var(--accent)}
+ button.ghost{background:#fff;color:var(--accent)} button:active{transform:translateY(1px)}
+ main{max-width:820px;margin:16px auto;background:var(--paper);border:1px solid var(--rule);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:26px 30px}
+ .doc-h{border-bottom:2px solid var(--accent);padding-bottom:10px;margin-bottom:12px}
+ .doc-h h2{margin:0 0 2px;font-size:calc(24px*var(--fs));font-family:"Helvetica Neue",Arial,sans-serif}
+ .doc-h .sub{color:var(--shade);font-size:calc(14px*var(--fs))}
+ .banner{background:#fff3d6;border:1px solid #e0b84a;border-radius:8px;padding:9px 14px;margin:10px 0;font-weight:700;font-family:"Helvetica Neue",Arial,sans-serif;font-size:calc(14px*var(--fs))}
+ .namerow{display:none;margin:0 0 10px;font-size:calc(15px*var(--fs))}
+ .intro{background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin:10px 0 16px;font-size:calc(15px*var(--fs))}
+ .p{border:1px solid var(--rule);border-radius:8px;background:#fff;padding:11px 14px;margin:9px 0;break-inside:avoid}
+ .p .q{font-size:calc(16px*var(--fs));font-weight:700;margin-bottom:7px}
+ .p .q .num{color:var(--accent);margin-right:6px}
+ .pts{color:var(--shade);font-weight:700;font-size:calc(12px*var(--fs));float:right;margin-left:8px}
+ .ansline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+ .ansline label{font-size:calc(14px*var(--fs));color:var(--shade);font-weight:700}
+ .ansline input[type=text]{font-family:inherit;font-size:calc(16px*var(--fs));padding:6px 8px;border:0;border-bottom:2px solid var(--accent);background:transparent;min-width:180px;color:var(--ink)}
+ .worklabel{font-size:calc(13px*var(--fs));color:var(--shade);margin:8px 0 2px}
+ textarea.work{width:100%;min-height:52px;font-family:inherit;font-size:calc(15px*var(--fs));padding:8px;border:1px dashed var(--rule);border-radius:6px;background:#fff;resize:vertical;color:var(--ink)}
+ /* shade widget */
+ .shadebar{display:flex;gap:3px;margin:8px 0;max-width:420px}
+ .shadebar .cell{flex:1;height:46px;border:2px solid var(--accent);border-radius:5px;background:#fff;cursor:pointer}
+ .shadebar .cell.on{background:var(--accent)}
+ .wtools{display:flex;gap:8px;align-items:center;margin-top:4px}
+ .wtools button{padding:4px 10px;font-size:calc(12px*var(--fs))}
+ .count{font-size:calc(13px*var(--fs));color:var(--shade);font-weight:700}
+ /* number line widget */
+ .nlwrap{margin:8px 0}
+ .nlbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+ .nlbtns button{padding:5px 12px;font-size:calc(13px*var(--fs));background:#fff;color:var(--accent)}
+ .nlbtns button.sel{background:var(--accent);color:#fff}
+ svg.nl{width:100%;max-width:560px;height:84px;background:#fff;border:1px solid var(--rule);border-radius:8px;touch-action:manipulation}
+ .foot{color:var(--shade);font-size:calc(13px*var(--fs));border-top:1px solid var(--rule);margin-top:18px;padding-top:10px}
+ [hidden]{display:none!important}
+ @media print{
+   @page{margin:10mm 12mm}
+   body{background:#fff} header.topbar{display:none} [data-screen]{display:none!important}
+   main{box-shadow:none;border:0;border-radius:0;margin:0;max-width:100%;padding:0}
+   .namerow{display:block;border-bottom:1px solid #000;padding-bottom:6px;margin-bottom:8px}
+   .p{break-inside:avoid;border-color:#999;padding:6px 10px;margin:6px 0}
+   textarea.work{min-height:40px;border:1px solid #999}
+   .shadebar .cell{height:40px}
+ }
+</style></head><body>
+<header class="topbar">
+  <h1 id="hwtitle"></h1>
+  <div class="tools">
+    <button class="ghost" id="aMinus">A−</button>
+    <button class="ghost" id="aPlus">A+</button>
+    <button class="ghost" id="hc">◐ Contrast</button>
+    <button class="ghost" id="timerBtn" hidden>▶</button>
+    <button class="ghost" id="reset">Reset</button>
+    <button id="printBtn">📄 Save as PDF</button>
+  </div>
+</header>
+<main>
+  <div class="doc-h"><h2 id="h2title"></h2><div class="sub" id="subtitle"></div></div>
+  <div class="banner" id="banner"></div>
+  <div class="namerow" id="namerow"></div>
+  <div data-screen style="margin:-2px 0 8px;font-size:15px"><label for="stuName" style="color:#6f7785">Your name </label><input type="text" id="stuName" placeholder="Type your name" style="font-family:inherit;font-size:15px;padding:5px 8px;border:1px solid #cfd2dc;border-radius:6px"></div>
+  <div class="intro" id="intro"></div>
+  <div id="body"></div>
+  <div class="foot">Show your work. Your typing and pictures save automatically on this device; use Save as PDF when you are done.</div>
+</main>
+<script>
+const SPEC = {"id": "ptest_partB", "title": "Mini Practice Test — Part B", "code": "Fractions", "outOf": 50, "minutes": 30, "subtitle": "Pre-Algebra · practice for the Part B test (Wed 12/16)", "banner": "Try it like the real thing: notes allowed, show your work. Different numbers than the test.", "intro": "Part B covers fractions: simplifying, fractions & decimals, comparing/ordering, and +, −, ×, ÷. Use the shading and number-line tools for #10 and #11.", "items": [{"n": 1, "q": "Simplify 12/18 to simplest form.", "type": "short", "work": true, "points": 3}, {"n": 2, "q": "Write 0.6 as a fraction in simplest form.", "type": "short", "work": true, "points": 3}, {"n": 3, "q": "Write 5/8 as a decimal.", "type": "short", "work": true, "points": 2}, {"n": 4, "q": "Compare with > or < :  2/3 ___ 0.7", "type": "short", "work": true, "points": 3}, {"n": 5, "q": "Order least → greatest: 0.5, 1/4, 0.45", "type": "short", "work": true, "points": 3}, {"n": 6, "q": "1/2 + 1/3", "type": "short", "work": true, "points": 3}, {"n": 7, "q": "3/4 − 1/6", "type": "short", "work": true, "points": 3}, {"n": 8, "q": "2/3 × 3/5", "type": "short", "work": true, "points": 3}, {"n": 9, "q": "3/4 ÷ 1/2", "type": "short", "work": true, "points": 3}, {"n": 10, "q": "Shade the model to show 3/8.", "type": "shade", "work": false, "points": 3, "cells": 8}, {"n": 11, "q": "Place A = 1/2 and B = 3/4 on the number line.", "type": "numline", "work": false, "points": 4, "labels": ["A", "B"], "lo": 0, "hi": 1, "ticks": [{"v": 0, "label": "0"}, {"v": 0.25, "label": "1/4"}, {"v": 0.5, "label": "1/2"}, {"v": 0.75, "label": "3/4"}, {"v": 1, "label": "1"}]}, {"n": 12, "q": "Dana says 1/2 + 1/4 = 2/6. What is wrong, and what is correct?", "type": "explain", "work": true, "points": 5}, {"n": 13, "q": "Create-your-own: write two fractions whose SUM is 1.", "type": "explain", "work": true, "points": 5}, {"n": 14, "q": "Henna has 3/4 yard of ribbon and uses 1/3 yard. How much is left?", "type": "short", "work": true, "points": 7}]};
+(function(){
+ "use strict";
+ var KEY="test_"+SPEC.id, STATE={}; // widget state
+ function $(id){return document.getElementById(id);}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);});}
+ $('hwtitle').textContent=SPEC.title; $('h2title').textContent=SPEC.title; document.title=SPEC.title;
+ $('subtitle').textContent=SPEC.subtitle+(SPEC.code?("  ·  "+SPEC.code):"");
+ $('banner').textContent=SPEC.banner; $('intro').textContent=SPEC.intro;
+ $('namerow').innerHTML="Name: ____________________________&nbsp;&nbsp;&nbsp;&nbsp;Date: ______________&nbsp;&nbsp;&nbsp;&nbsp;Score: ______ / "+SPEC.outOf;
+
+ function loadState(){ try{var o=JSON.parse(localStorage.getItem(KEY)||'{}'); return o;}catch(e){return {};} }
+ var SAVED=loadState(); STATE=SAVED.__w||{};
+ function save(){ try{var o={__w:STATE,_name:($('stuName')?$('stuName').value:'')}; document.querySelectorAll('[data-k]').forEach(function(el){o[el.dataset.k]=el.value;}); localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+
+ var body=$('body');
+ SPEC.items.forEach(function(it){
+   var d=document.createElement('div'); d.className='p'; d.id='p'+it.n;
+   var q=document.createElement('div'); q.className='q';
+   var pts = it.points!=null ? '<span class="pts">('+it.points+' pt'+(it.points===1?'':'s')+')</span>' : '';
+   q.innerHTML=pts+'<span class="num">'+it.n+'.</span>'+esc(it.q); d.appendChild(q);
+
+   if(it.type==='short'){
+     var al=document.createElement('div'); al.className='ansline';
+     var lb=document.createElement('label'); lb.textContent='Answer:';
+     var inp=document.createElement('input'); inp.type='text'; inp.dataset.k='ans'+it.n; inp.autocomplete='off';
+     al.appendChild(lb); al.appendChild(inp); d.appendChild(al);
+   } else if(it.type==='shade'){
+     // M equal cells, click to toggle; "create the picture"
+     var cap=document.createElement('div'); cap.className='worklabel'; cap.textContent='Click the parts to shade your answer.'; d.appendChild(cap);
+     var bar=document.createElement('div'); bar.className='shadebar';
+     var arr=(STATE['sh'+it.n]||new Array(it.cells).fill(false));
+     for(var c=0;c<it.cells;c++){ (function(ci){
+        var cell=document.createElement('div'); cell.className='cell'+(arr[ci]?' on':'');
+        cell.addEventListener('click',function(){ arr[ci]=!arr[ci]; cell.classList.toggle('on'); STATE['sh'+it.n]=arr; updCount(); save(); });
+        bar.appendChild(cell);
+     })(c); }
+     d.appendChild(bar);
+     var wt=document.createElement('div'); wt.className='wtools';
+     var cnt=document.createElement('span'); cnt.className='count';
+     var clr=document.createElement('button'); clr.className='ghost'; clr.textContent='Clear';
+     clr.addEventListener('click',function(){ for(var i=0;i<arr.length;i++){arr[i]=false;} bar.querySelectorAll('.cell').forEach(function(x){x.classList.remove('on');}); STATE['sh'+it.n]=arr; updCount(); save(); });
+     wt.appendChild(cnt); wt.appendChild(clr); d.appendChild(wt);
+     function updCount(){ var s=arr.filter(Boolean).length; cnt.textContent='Shaded: '+s+' of '+it.cells; }
+     updCount(); STATE['sh'+it.n]=arr;
+   } else if(it.type==='numline'){
+     var cap2=document.createElement('div'); cap2.className='worklabel'; cap2.textContent='Pick a label, then click the line to place it. Click again to move it.'; d.appendChild(cap2);
+     var nl=document.createElement('div'); nl.className='nlwrap';
+     var btns=document.createElement('div'); btns.className='nlbtns';
+     var marks=(STATE['nl'+it.n]||{}); var current={v:null};
+     it.labels.forEach(function(L){
+        var b=document.createElement('button'); b.textContent=L; b.className='ghost';
+        b.addEventListener('click',function(){ current.v=L; btns.querySelectorAll('button').forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); });
+        btns.appendChild(b);
+     });
+     nl.appendChild(btns);
+     var W=560,H=84,padx=30,y=52, lo=it.lo, hi=it.hi, ticks=it.ticks;
+     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','nl'); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+     function X(val){ return padx+(val-lo)/(hi-lo)*(W-2*padx); }
+     function redraw(){
+        while(svg.firstChild) svg.removeChild(svg.firstChild);
+        var line=document.createElementNS(svg.namespaceURI,'line'); line.setAttribute('x1',padx);line.setAttribute('x2',W-padx);line.setAttribute('y1',y);line.setAttribute('y2',y);line.setAttribute('stroke','#1d2330');line.setAttribute('stroke-width','2'); svg.appendChild(line);
+        for(var t=0;t<ticks.length;t++){ var tx=X(ticks[t].v);
+           var tk=document.createElementNS(svg.namespaceURI,'line'); tk.setAttribute('x1',tx);tk.setAttribute('x2',tx);tk.setAttribute('y1',y-7);tk.setAttribute('y2',y+7);tk.setAttribute('stroke','#1d2330');tk.setAttribute('stroke-width','2'); svg.appendChild(tk);
+           var lab=document.createElementNS(svg.namespaceURI,'text'); lab.setAttribute('x',tx);lab.setAttribute('y',y+24);lab.setAttribute('text-anchor','middle');lab.setAttribute('font-size','13');lab.setAttribute('font-family','Helvetica,Arial');lab.textContent=ticks[t].label; svg.appendChild(lab);
+        }
+        Object.keys(marks).forEach(function(lab){ var vx=X(marks[lab]);
+           var dot=document.createElementNS(svg.namespaceURI,'circle'); dot.setAttribute('cx',vx);dot.setAttribute('cy',y);dot.setAttribute('r','7');dot.setAttribute('fill','#2557a7'); svg.appendChild(dot);
+           var tl=document.createElementNS(svg.namespaceURI,'text'); tl.setAttribute('x',vx);tl.setAttribute('y',y-14);tl.setAttribute('text-anchor','middle');tl.setAttribute('font-size','14');tl.setAttribute('font-weight','bold');tl.setAttribute('fill','#2557a7');tl.setAttribute('font-family','Helvetica,Arial');tl.textContent=lab; svg.appendChild(tl);
+        });
+     }
+     function placeFromEvent(ev){
+        if(current.v==null){ return; }
+        var r=svg.getBoundingClientRect(); var px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+        var sx=px/r.width*W; var val=lo+(sx-padx)/(W-2*padx)*(hi-lo);
+        // snap to nearest tick
+        var best=ticks[0].v, bd=1e9; ticks.forEach(function(t){var dd=Math.abs(t.v-val); if(dd<bd){bd=dd;best=t.v;}});
+        marks[current.v]=best; STATE['nl'+it.n]=marks; redraw(); save();
+     }
+     svg.addEventListener('click',placeFromEvent);
+     nl.appendChild(svg);
+     var clr2=document.createElement('button'); clr2.className='ghost'; clr2.textContent='Clear'; clr2.style.marginTop='6px';
+     clr2.addEventListener('click',function(){ marks={}; STATE['nl'+it.n]=marks; redraw(); save(); });
+     nl.appendChild(clr2);
+     d.appendChild(nl); STATE['nl'+it.n]=marks; redraw();
+   }
+   if(it.work!==false){
+     var wl=document.createElement('div'); wl.className='worklabel'; wl.textContent='Show your work';
+     var ta=document.createElement('textarea'); ta.className='work'; ta.dataset.k='work'+it.n; ta.rows=2; d.appendChild(wl); d.appendChild(ta);
+   }
+   body.appendChild(d);
+ });
+
+ // restore typed values
+ try{ if(SAVED._name&&$('stuName'))$('stuName').value=SAVED._name;
+      document.querySelectorAll('[data-k]').forEach(function(el){ if(SAVED[el.dataset.k]!=null) el.value=SAVED[el.dataset.k]; }); }catch(e){}
+ document.addEventListener('input',save,true); document.addEventListener('change',save,true);
+
+ // toolbar
+ var fs=1; function applyFs(){document.documentElement.style.setProperty('--fs',fs.toFixed(2));try{localStorage.setItem('as_fs',fs);}catch(e){}}
+ try{var sfs=parseFloat(localStorage.getItem('as_fs'));if(sfs){fs=sfs;applyFs();}}catch(e){}
+ try{if(localStorage.getItem('as_hc')==='1')document.documentElement.classList.add('hc');}catch(e){}
+ $('aPlus').onclick=function(){fs=Math.min(1.6,fs+0.1);applyFs();};
+ $('aMinus').onclick=function(){fs=Math.max(0.85,fs-0.1);applyFs();};
+ $('hc').onclick=function(){var on=document.documentElement.classList.toggle('hc');try{localStorage.setItem('as_hc',on?'1':'0');}catch(e){}};
+ $('printBtn').onclick=function(){ try{var nm=(($('stuName')&&$('stuName').value)||'').trim(); document.title=nm?(nm+' - '+SPEC.title):SPEC.title;}catch(e){} window.print(); };
+ $('reset').onclick=function(){ if(confirm('Clear everything on this device?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+
+ if(SPEC.minutes){ var tb=$('timerBtn'); tb.hidden=false; var left=SPEC.minutes*60, running=false, iv=null;
+   function fmt(x){var m=Math.floor(x/60),s=x%60;return m+':'+(s<10?'0':'')+s;}
+   function draw(){tb.textContent=(running?'‖ ':'▶ ')+fmt(left);} draw();
+   tb.onclick=function(){ if(!running){running=true;draw();iv=setInterval(function(){left--;if(left<=0){left=0;clearInterval(iv);running=false;tb.textContent='⏰ 0:00';tb.style.color='var(--warn)';return;}draw();},1000);} else {running=false;clearInterval(iv);draw();} };
+ }
+})();
+</script></body></html>
